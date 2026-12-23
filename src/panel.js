@@ -61,7 +61,7 @@ export function buildPanel(settings, app, roomNames) {
   perf.add(settings, 'pixelRatio', 0.5, 2, 0.25).name('render scale').onChange(() => { app.prCeiling = settings.pixelRatio; app.setPixelRatio(); });
   perf.add(settings, 'autoDepth').name('fit bounces to budget');
   perf.add(settings, 'triBudget', 2, 60, 1).name('budget (M triangles / frame)');
-  perf.add(settings, 'showHud').name('show readout').onChange(() => app.hud.style.display = settings.showHud ? '' : 'none');
+  perf.add(settings, 'showHud').name('show readout (H)').onChange((v) => app.setHud(v));
 
   perf.close(); light.close(); mv.close(); snd.close();
   gui.onChange(() => app.applySettings());

@@ -21,7 +21,7 @@ const settings = {
   viewer: 'none', paused: false, triBudget: 12,
   mode: 'fly', speed: 3, sensitivity: 1, fov: 80, eyeHeight: 1.65,
   sound: true, volume: 0.6,
-  pixelRatio: Math.min(window.devicePixelRatio, 2), autoDepth: true, showHud: true,
+  pixelRatio: Math.min(window.devicePixelRatio, 2), autoDepth: true, showHud: false,
 };
 
 const LOOK_KEYS = ['depth', 'reflect', 'tint', 'latency', 'haze', 'hazeColor', 'exposure', 'ambient', 'lampStrength'];
@@ -56,6 +56,7 @@ class App {
     this.sound = new Ambience();
     this.viewer = new Viewer();
     this.hud = document.getElementById('hud');
+    this.setHud(settings.showHud);
     this.cellBuf = new Float32Array(MAX_CELLS * 4);
     this.frustum = new THREE.Frustum();
     this.projView = new THREE.Matrix4();
@@ -238,6 +239,7 @@ class App {
     this.gui.controllersRecursive().forEach(c => c.updateDisplay());
   }
   randomRoom() { this.jumpTo(ROOMS[Math.floor(Math.random() * ROOMS.length)].name); this.gui.controllersRecursive().forEach(c => c.updateDisplay()); }
+  setHud(on) { settings.showHud = on; this.hud.style.display = on ? '' : 'none'; this.gui?.controllersRecursive().find(c => c.property === 'showHud')?.updateDisplay(); }
   toggleFullscreen() { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(() => {}); }
   goHome() { this.coord = [0, 0, 0]; this.pos.set(0, 0, 0); this.yaw = 0; this.pitch = 0; }
   rebuildStructure() { for (const r of this.rooms.values()) if (r.ready) r.rebuildStructure(); }
@@ -292,7 +294,7 @@ class App {
       this.pitch = Math.max(-Math.PI / 2 + 0.01, Math.min(Math.PI / 2 - 0.01, this.pitch));
     });
     addEventListener('keydown', (e) => { if (e.code === 'Escape' && this.dragLook) start.classList.remove('hidden'); });
-    addEventListener('keydown', (e) => { if (e.target.tagName === 'INPUT') return; if (e.code === 'KeyR' && !e.repeat) this.randomizeLook(); if (e.code === 'KeyD' && !e.repeat) this.resetLook(); if (e.code === 'KeyV' && !e.repeat) { if (e.shiftKey) this.nextViewer(1); else this.randomViewer(); } if (e.code === 'KeyP' && !e.repeat) this.setPaused(!this.paused); if (e.code === 'KeyF' && !e.repeat) this.toggleFullscreen(); this.keys.add(e.code); if (e.code.startsWith('Arrow') || e.code === 'Space') e.preventDefault(); });
+    addEventListener('keydown', (e) => { if (e.target.tagName === 'INPUT') return; if (e.code === 'KeyR' && !e.repeat) this.randomizeLook(); if (e.code === 'KeyD' && !e.repeat) this.resetLook(); if (e.code === 'KeyV' && !e.repeat) { if (e.shiftKey) this.nextViewer(1); else this.randomViewer(); } if (e.code === 'KeyP' && !e.repeat) this.setPaused(!this.paused); if (e.code === 'KeyF' && !e.repeat) this.toggleFullscreen(); if (e.code === 'KeyH' && !e.repeat) this.setHud(!settings.showHud); this.keys.add(e.code); if (e.code.startsWith('Arrow') || e.code === 'Space') e.preventDefault(); });
     addEventListener('keyup', (e) => this.keys.delete(e.code));
     addEventListener('blur', () => this.keys.clear());
   }

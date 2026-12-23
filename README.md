@@ -55,7 +55,7 @@ LOD tiers are built in a Web Worker (`src/lod-worker.js`, meshoptimizer simplify
 
 ## Keys and the map
 
-F toggles fullscreen, P pauses rendering. V picks a random viewer body (half the time a cat, a quarter a butterfly or moth), shift-V steps to the next one, D returns to no body. `R` randomizes the look (mirrors, structure, light) in place. The world map is re-seeded on every reload: the start room is always the plant, every other room's neighbours are a fresh shuffle, and the map stays persistent for the session. The Projector room plays *His Girl Friday* (1940, public domain, from the Internet Archive) from `public/video/` as a video texture, with its soundtrack in the room mix.
+F toggles fullscreen, H shows the stats readout (hidden by default), P pauses rendering. V picks a random viewer body (half the time a cat, a quarter a butterfly or moth), shift-V steps to the next one, D returns to no body. `R` randomizes the look (mirrors, structure, light) in place. The world map is re-seeded on every reload: the start room is always the plant, every other room's neighbours are a fresh shuffle, and the map stays persistent for the session. The Projector room plays *His Girl Friday* (1940, public domain, from the Internet Archive) from `public/video/` as a video texture, with its soundtrack in the room mix.
 
 ## Control panel
 
