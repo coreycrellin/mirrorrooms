@@ -32,6 +32,7 @@ class App {
     this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     RoomRenderer.renderer = this.renderer;
     if (new URLSearchParams(location.search).has('nowarm')) RoomRenderer.warmGeometry = false;
+    if (new URLSearchParams(location.search).has('mute')) settings.sound = false; // silent test runs
     this.renderer.setPixelRatio(settings.pixelRatio);
     this.renderer.setSize(innerWidth, innerHeight);
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
