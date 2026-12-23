@@ -3,6 +3,7 @@ import GUI from 'lil-gui';
 
 export function buildPanel(settings, app, roomNames) {
   const gui = new GUI({ title: 'Mirror Rooms' });
+  gui.close(); // collapsed on load; the title bar opens it
   gui.domElement.addEventListener('pointerdown', (e) => e.stopPropagation());
 
   const room = gui.addFolder('Room');
